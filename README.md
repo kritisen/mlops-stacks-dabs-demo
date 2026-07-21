@@ -1,5 +1,28 @@
 # mlops-stacks-dabs
 
+> **Demo notes (Databricks Asset Bundles walkthrough)**
+>
+> This is a reusable [Databricks MLOps Stacks](https://github.com/databricks/mlops-stacks)
+> demo showing **Databricks Asset Bundles (DABs)** end-to-end: the *same* code is
+> deployed to multiple environments with `databricks bundle deploy -t <target>`.
+>
+> The target workspace has a **single Unity Catalog catalog**, so environment
+> separation is demonstrated via a **different UC schema per target** (all inside
+> `serverless_stable_1uesd7_catalog`):
+>
+> | Target  | Schema          | Deploy command |
+> |---------|-----------------|----------------|
+> | `dev`   | `mlops_dev`     | `databricks bundle deploy -t dev` |
+> | `staging` | `mlops_staging` | `databricks bundle deploy -t staging` |
+> | `prod`  | `mlops_prod`    | `databricks bundle deploy -t prod` |
+> | `test`  | `mlops_test`    | (CI integration tests) |
+>
+> Target → schema mapping lives in [`mlops_stacks_demo/databricks.yml`](mlops_stacks_demo/databricks.yml)
+> (`schema_name` variable per target). CI/CD is wired via GitHub Actions in
+> [`.github/workflows/`](.github/workflows) (PR → CI + `test`; merge to `main` → `staging`;
+> `release` branch → `prod`). Serverless note: `databricks-feature-engineering` +
+> `databricks-sdk` were added to `requirements.txt` (preinstalled only on classic ML runtimes).
+
 This directory contains an ML project based on the default
 [Databricks MLOps Stacks](https://github.com/databricks/mlops-stacks),
 defining a production-grade ML pipeline for automated retraining and batch inference of an ML model on tabular data.

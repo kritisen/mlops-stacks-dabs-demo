@@ -1,9 +1,9 @@
-mlflow>=3.1
+mlflow>=3.4.0
 lightgbm
 numpy
 pandas
 scikit-learn>=1.1.1
 matplotlib>=3.5.2
 pillow>=10.0.1
-databricks-feature-engineering>=0.8.0
+databricks-feature-engineering>=0.12.1
 databricks-sdk>=0.20.0
